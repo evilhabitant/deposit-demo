@@ -100,10 +100,10 @@
   }
 
   function createDefaultState() {
-    const balance = 124345000;
+    const balance = 122156780;
     const interest = calculateInterestSchedule(balance);
     return {
-      version: 4,
+      version: 5,
       balance,
       cardBalance: 468992,
       profit: interest.total,
@@ -130,15 +130,16 @@
       const merged = { ...fallback, ...parsed };
       if (!Array.isArray(merged.people)) merged.people = [];
 
-      // v2 cleaned the statement down to recurring interest. Later versions
-      // recalculate those credits from the saved balance and the 11.5% annual
-      // rate. User settings (deposit name, people, details) stay intact.
-      if (storedVersion < 4) {
-        const interest = calculateInterestSchedule(merged.balance);
-        merged.txGroups = createInterestGroups(interest.credits);
-        merged.profit = interest.total;
-        merged.analytics = interest.nextMonthly;
-        merged.version = 4;
+      // v5 sets the final balance to 1 221 567,80 ₽ and rebuilds the
+      // two-month capitalization schedule from 4 October at 11.5%
+      // (November is smaller than December). Older withdrawal history is
+      // replaced; user settings (name, people, details) stay intact.
+      if (storedVersion < 5) {
+        merged.balance = fallback.balance;
+        merged.txGroups = fallback.txGroups;
+        merged.profit = fallback.profit;
+        merged.analytics = fallback.analytics;
+        merged.version = 5;
       }
 
       return merged;
