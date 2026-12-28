@@ -14,9 +14,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
+  <div class="viewport-probe" id="viewportProbe" aria-hidden="true"></div>
   <div class="ambient" aria-hidden="true">
     <span class="ambient__orb ambient__orb--blue"></span>
     <span class="ambient__orb ambient__orb--gold"></span>
@@ -511,6 +512,7 @@
           </span>
           <span class="tab-label">Hub</span>
         </button>
+        <span class="home-indicator" aria-hidden="true"></span>
       </nav>
 
       <!-- Bottom sheets -->
@@ -558,6 +560,6 @@
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5M4.1 5.3v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

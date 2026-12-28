@@ -1,10 +1,10 @@
 /* Deposit demo — service worker for installability and offline fallback. */
-const CACHE_NAME = 'deposit-demo-shell-v6';
+const CACHE_NAME = 'deposit-demo-shell-v7';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=6',
-  './app.js?v=6',
+  './styles.css?v=7',
+  './app.js?v=7',
   './manifest.webmanifest',
   './assets/favicon.svg',
   './assets/tax-banner.svg',

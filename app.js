@@ -505,9 +505,18 @@
 
   /* ── Viewport scaling and phone frame ────────────────────── */
 
+  function getLargeViewportHeight() {
+    if (isStandaloneApp()) {
+      const probe = document.getElementById('viewportProbe');
+      const measured = probe ? probe.getBoundingClientRect().height : 0;
+      if (measured > 0) return measured;
+    }
+    return window.innerHeight;
+  }
+
   function layoutViewport() {
     const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const vh = getLargeViewportHeight();
     const ratio = vh / vw;
 
     // A phone-like portrait area gets the app edge-to-edge. Everything else
