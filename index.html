@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Interactive deposit UI prototype with a local demo of 1 243 450 ₽.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Deposit demo">
+  <title>Deposit — interactive demo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__orb ambient__orb--blue"></span>
+    <span class="ambient__orb ambient__orb--gold"></span>
+    <span class="ambient__grid"></span>
+  </div>
+
+  <div class="desk-caption" id="deskCaption">
+    <span class="desk-caption__dot"></span>
+    Interactive deposit prototype
+    <span class="desk-caption__sep">/</span>
+    local demo
+  </div>
+
+  <div class="device-shell" id="deviceShell">
+    <div class="app" id="app" data-screen="overview">
+      <!-- Decorative iOS-like status bar -->
+      <div class="statusbar" aria-hidden="true">
+        <div class="statusbar__time">
+          <span id="statusTime">03:08</span>
+          <svg class="statusbar__location" viewBox="0 0 24 24"><use href="#i-location"></use></svg>
+        </div>
+        <div class="statusbar__logo">T-BANK</div>
+        <div class="statusbar__icons">
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <svg class="wifi" viewBox="0 0 24 24"><use href="#i-wifi"></use></svg>
+          <span class="battery" aria-hidden="true">
+            <span class="battery__fill" id="batteryFill"></span>
+            <span class="battery__text" id="statusBattery">51</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="screen-stack" id="screenStack">
+
+        <!-- ─── Deposit overview ─────────────────────────────── -->
+        <section class="screen screen--overview is-active" data-screen="overview" aria-label="Deposit overview">
+          <header class="topbar topbar--overview">
+            <div class="topbar__left">
+              <button class="icon-btn icon-btn--back" data-action="back" aria-label="Back to products">
+                <svg class="icon icon--back" viewBox="0 0 24 24"><use href="#i-back"></use></svg>
+              </button>
+            </div>
+            <div class="topbar__center topbar__center--reveal">
+              <span class="topbar__title" id="topbarDepositName">Deposit</span>
+              <span class="topbar__subtitle" id="topbarBalance">1 243 450,00 ₽</span>
+            </div>
+          </header>
+
+          <main class="screen-body overview-body" id="overviewBody">
+            <div class="hero-sky" aria-hidden="true"></div>
+
+            <section class="hero">
+              <div class="hero__heading">
+                <h1 class="hero__title" id="heroDepositName">Deposit</h1>
+                <button class="pencil-btn" data-action="open-rename" aria-label="Rename deposit">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-pencil"></use></svg>
+                </button>
+              </div>
+              <div class="balance-row">
+                <div class="balance" id="heroBalance" aria-live="polite">1 243 450,00 ₽</div>
+                <span class="profit-pill" title="Interest earned over 2 months">+23 494,52 ₽</span>
+              </div>
+              <div class="hero__meta">
+                <span>Rate 11,5% per year</span>
+                <span>For 6 months until 4 April 2027</span>
+              </div>
+            </section>
+
+            <section class="actions-card" aria-label="Deposit actions">
+              <button class="action-btn" data-action="add-money">
+                <span class="action-icon">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"></use></svg>
+                  <span class="lock-chip" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"></use></svg>
+                  </span>
+                </span>
+                <span class="action-label">Add money</span>
+              </button>
+              <button class="action-btn" data-action="withdraw-money">
+                <span class="action-icon">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-right"></use></svg>
+                </span>
+                <span class="action-label">Withdraw</span>
+              </button>
+            </section>
+
+            <div class="mini-grid">
+              <button class="mini-card mini-card--transactions" data-action="open-transactions">
+                <span class="mini-card__title">Transactions</span>
+                <span class="mini-card__desc" id="interestDeposited">11 803,28 ₽ deposited in December</span>
+                <span class="progress-bar" aria-hidden="true"></span>
+              </button>
+              <button class="mini-card mini-card--analytics" data-action="open-analytics">
+                <span class="mini-card__title">Analytics</span>
+                <span class="mini-card__desc">To be credited on 4 January</span>
+                <span class="amount-chip">11 916,40 ₽</span>
+              </button>
+            </div>
+
+            <button class="tax-banner" data-action="open-tax">
+              <span class="tax-banner__copy">
+                <span class="tax-banner__title">Как изменится налог<br>с дохода по вкладам</span>
+                <span class="tax-banner__sub">Нажмите, чтобы узнать больше</span>
+              </span>
+              <img class="tax-banner__art" src="assets/tax-banner.svg" alt="" draggable="false">
+            </button>
+
+            <button class="bank-card" data-action="share-contract" aria-label="Bank details. Share contract number.">
+              <span class="bank-card__head">
+                <span class="bank-card__title">Bank details</span>
+                <span class="bank-card__share">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-share"></use></svg>
+                </span>
+              </span>
+              <span class="bank-card__sub">Contract number 3109269835</span>
+            </button>
+
+            <div class="pair-grid">
+              <button class="pair-card" data-action="open-qr">
+                <span class="pair-card__head">
+                  <span class="pair-card__title">QR code</span>
+                  <svg class="icon pair-card__icon" viewBox="0 0 24 24"><use href="#i-qr"></use></svg>
+                </span>
+                <span class="pair-card__sub">For top-ups</span>
+              </button>
+              <button class="pair-card" data-action="open-link">
+                <span class="pair-card__head">
+                  <span class="pair-card__title">Link</span>
+                  <svg class="icon pair-card__icon" viewBox="0 0 24 24"><use href="#i-link"></use></svg>
+                </span>
+                <span class="pair-card__sub">www.tbank-online.com/deposit/3109269835</span>
+              </button>
+            </div>
+
+            <section class="together-card" aria-labelledby="togetherTitle">
+              <h2 class="together-card__title" id="togetherTitle">Save together with close ones</h2>
+              <p class="together-card__desc">To add money and keep track of the balance together</p>
+              <div class="people-chips" id="peopleChips" hidden></div>
+              <button class="soft-button" data-action="open-add-person">Add person</button>
+            </section>
+
+            <section class="details-card" aria-labelledby="detailsTitle">
+              <h2 class="details-card__title" id="detailsTitle">Deposit details</h2>
+
+              <button class="detail-row" data-action="open-topup-info">
+                <span class="detail-row__label">Top-up</span>
+                <span class="detail-row__value">
+                  <span class="hint-icon" aria-hidden="true">?</span>
+                  <span>Until 3 November</span>
+                </span>
+              </button>
+
+              <button class="detail-row" data-action="open-renewal">
+                <span class="detail-row__label">Renewal</span>
+                <span class="detail-row__value">
+                  <span id="renewalValue">Enabled</span>
+                  <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+                </span>
+              </button>
+
+              <button class="detail-row" data-action="open-currency">
+                <span class="detail-row__label">Add currency</span>
+                <span class="detail-row__value">
+                  <span id="currencyValue"></span>
+                  <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+                </span>
+              </button>
+
+              <button class="detail-row" data-action="open-interest">
+                <span class="detail-row__label">Interest</span>
+                <span class="detail-row__value">
+                  <span id="interestValue">Keep on deposit</span>
+                  <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+                </span>
+              </button>
+
+              <button class="detail-row" data-action="open-certificate">
+                <span class="detail-row__label">Order a certificate</span>
+                <span class="detail-row__value">
+                  <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+                </span>
+              </button>
+            </section>
+          </main>
+        </section>
+
+        <!-- ─── Transactions ─────────────────────────────────── -->
+        <section class="screen screen--transactions" data-screen="transactions" aria-label="Transactions">
+          <header class="topbar">
+            <div class="topbar__left">
+              <button class="icon-btn icon-btn--back icon-btn--blue" data-action="back" aria-label="Back to deposit">
+                <svg class="icon icon--back" viewBox="0 0 24 24"><use href="#i-back"></use></svg>
+              </button>
+            </div>
+            <div class="topbar__center">
+              <h1 class="topbar__title">Transactions</h1>
+            </div>
+            <div class="topbar__right">
+              <button class="icon-btn icon-btn--chart" data-action="open-analytics" aria-label="Open analytics">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"></use></svg>
+              </button>
+            </div>
+          </header>
+          <main class="screen-body transactions-body" id="transactionsBody" aria-live="polite"></main>
+        </section>
+
+        <!-- ─── Products (opened by the overview back arrow) ─── -->
+        <section class="screen screen--products" data-screen="products" aria-label="Products">
+          <header class="topbar">
+            <div class="topbar__left">
+              <button class="icon-btn icon-btn--back" data-action="back" aria-label="Back to deposit">
+                <svg class="icon icon--back" viewBox="0 0 24 24"><use href="#i-back"></use></svg>
+              </button>
+            </div>
+            <div class="topbar__center"><h1 class="topbar__title">Products</h1></div>
+            <div class="topbar__right"></div>
+          </header>
+          <main class="screen-body tab-body">
+            <p class="eyebrow">All products</p>
+            <h2 class="page-title">Keep everything in one place</h2>
+            <p class="page-lead">A small demo catalogue to make the back button feel at home.</p>
+
+            <div class="product-list">
+              <button class="product-row product-row--active" data-action="go-overview">
+                <span class="product-icon product-icon--blue">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+                </span>
+                <span class="product-main">
+                  <span class="product-name" id="productDepositName">Deposit</span>
+                  <span class="product-desc"><span id="productDepositBalance">1 243 450,00 ₽</span> · 11,5% per year</span>
+                </span>
+                <span class="product-tag">Active</span>
+              </button>
+
+              <button class="product-row" data-action="demo-feature" data-title="Savings account">
+                <span class="product-icon product-icon--green">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-wallet"></use></svg>
+                </span>
+                <span class="product-main">
+                  <span class="product-name">Savings account</span>
+                  <span class="product-desc">5% per year · demo product</span>
+                </span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+
+              <button class="product-row" data-action="demo-feature" data-title="Investments">
+                <span class="product-icon product-icon--violet">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"></use></svg>
+                </span>
+                <span class="product-main">
+                  <span class="product-name">Investments</span>
+                  <span class="product-desc">Stocks, funds and bonds · demo</span>
+                </span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+
+              <button class="product-row" data-action="demo-feature" data-title="Debit card">
+                <span class="product-icon product-icon--peach">
+                  <svg class="icon" viewBox="0 0 24 24"><use href="#i-card"></use></svg>
+                </span>
+                <span class="product-main">
+                  <span class="product-name">Debit card</span>
+                  <span class="product-desc">Cashback and transfers · demo</span>
+                </span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+          </main>
+        </section>
+
+        <!-- ─── Payments tab ─────────────────────────────────── -->
+        <section class="screen screen--tab" data-screen="payments" aria-label="Payments">
+          <header class="topbar">
+            <div class="topbar__left"></div>
+            <div class="topbar__center"><h1 class="topbar__title">Payments</h1></div>
+            <div class="topbar__right"></div>
+          </header>
+          <main class="screen-body tab-body">
+            <section class="feature-card feature-card--blue">
+              <span class="overline">Quick transfer</span>
+              <h2>Send money in a few taps</h2>
+              <p>Choose a method below. This demo doesn’t move real money.</p>
+              <button class="yellow-pill" data-action="demo-feature" data-title="New transfer">New transfer</button>
+            </section>
+
+            <div class="quick-grid">
+              <button class="quick-tile" data-action="demo-feature" data-title="Transfer by phone">
+                <span class="quick-tile__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-phone"></use></svg></span>
+                <span class="quick-tile__copy"><strong>By phone</strong><small>To a T-Bank client</small></span>
+              </button>
+              <button class="quick-tile" data-action="demo-feature" data-title="Transfer by card">
+                <span class="quick-tile__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-card"></use></svg></span>
+                <span class="quick-tile__copy"><strong>By card</strong><small>To any bank card</small></span>
+              </button>
+              <button class="quick-tile" data-action="demo-feature" data-title="Between accounts">
+                <span class="quick-tile__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-wallet"></use></svg></span>
+                <span class="quick-tile__copy"><strong>Between accounts</strong><small>Move money instantly</small></span>
+              </button>
+              <button class="quick-tile" data-action="demo-feature" data-title="Pay by QR">
+                <span class="quick-tile__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-qr"></use></svg></span>
+                <span class="quick-tile__copy"><strong>By QR</strong><small>Pay or request</small></span>
+              </button>
+            </div>
+
+            <h2 class="section-heading">Recent</h2>
+            <div class="list-card">
+              <button class="activity-row" data-action="demo-feature" data-title="Taxi payment" data-note="Demo operation · Today, 02:40 · −549 ₽">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-card"></use></svg></span>
+                <span class="activity-main"><strong>Taxi</strong><small>Today, 02:40</small></span>
+                <span class="activity-amount">−549 ₽</span>
+              </button>
+              <button class="activity-row" data-action="demo-feature" data-title="Coffee shop" data-note="Demo operation · Yesterday, 18:12 · −320 ₽">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-card"></use></svg></span>
+                <span class="activity-main"><strong>Coffee shop</strong><small>Yesterday, 18:12</small></span>
+                <span class="activity-amount">−320 ₽</span>
+              </button>
+              <button class="activity-row" data-action="demo-feature" data-title="Pocket money" data-note="Demo operation · Yesterday, 10:05 · +5 000 ₽">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-up-right"></use></svg></span>
+                <span class="activity-main"><strong>Pocket money</strong><small>Yesterday, 10:05</small></span>
+                <span class="activity-amount activity-amount--positive">+5 000 ₽</span>
+              </button>
+            </div>
+          </main>
+        </section>
+
+        <!-- ─── City tab ─────────────────────────────────────── -->
+        <section class="screen screen--tab" data-screen="city" aria-label="City">
+          <header class="topbar">
+            <div class="topbar__left"></div>
+            <div class="topbar__center"><h1 class="topbar__title">City</h1></div>
+            <div class="topbar__right"></div>
+          </header>
+          <main class="screen-body tab-body">
+            <section class="feature-card feature-card--sand">
+              <span class="overline">City</span>
+              <h2>Places and offers nearby</h2>
+              <p>Moscow · demo selection</p>
+            </section>
+
+            <div class="offer-grid">
+              <button class="offer-card offer-card--peach" data-action="demo-feature" data-title="Cinema offer">
+                <span class="offer-card__kicker">Cinema</span>
+                <strong>−20% on tickets</strong>
+                <small>Demo offer</small>
+              </button>
+              <button class="offer-card offer-card--mint" data-action="demo-feature" data-title="Restaurant offer">
+                <span class="offer-card__kicker">Restaurants</span>
+                <strong>−15% on dinner</strong>
+                <small>Demo offer</small>
+              </button>
+            </div>
+
+            <h2 class="section-heading">For you</h2>
+            <div class="list-card">
+              <button class="activity-row" data-action="demo-feature" data-title="City guide">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-city"></use></svg></span>
+                <span class="activity-main"><strong>Weekend guide</strong><small>Events near you</small></span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="activity-row" data-action="demo-feature" data-title="Cinema schedule">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-calendar"></use></svg></span>
+                <span class="activity-main"><strong>Cinema schedule</strong><small>Showtimes for tonight</small></span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+          </main>
+        </section>
+
+        <!-- ─── Chat tab ─────────────────────────────────────── -->
+        <section class="screen screen--tab" data-screen="chat" aria-label="Chat">
+          <header class="topbar">
+            <div class="topbar__left"></div>
+            <div class="topbar__center"><h1 class="topbar__title">Chat</h1></div>
+            <div class="topbar__right"></div>
+          </header>
+          <main class="screen-body tab-body">
+            <p class="eyebrow">Messages</p>
+            <h2 class="page-title">We’re here for you</h2>
+            <p class="page-lead">Demo conversations — no messages are actually sent.</p>
+
+            <div class="chat-list">
+              <button class="chat-row" data-action="demo-feature" data-title="T-Bank support" data-note="Your deposit is active. Anything else we can help with?">
+                <span class="chat-avatar chat-avatar--blue">TB</span>
+                <span class="chat-main"><strong>T-Bank support</strong><small>Your deposit is active. Anything else?</small></span>
+                <span class="chat-meta"><time>03:07</time><span class="unread-pill">3</span></span>
+              </button>
+              <button class="chat-row" data-action="demo-feature" data-title="Deposit">
+                <span class="chat-avatar chat-avatar--gold">₽</span>
+                <span class="chat-main"><strong>Deposit</strong><small>Rate 11,5% per year is active</small></span>
+                <span class="chat-meta"><time>Yesterday</time></span>
+              </button>
+              <button class="chat-row" data-action="demo-feature" data-title="T-Bank news">
+                <span class="chat-avatar chat-avatar--violet">N</span>
+                <span class="chat-main"><strong>T-Bank news</strong><small>A new city offer is waiting</small></span>
+                <span class="chat-meta"><time>Mon</time></span>
+              </button>
+            </div>
+          </main>
+        </section>
+
+        <!-- ─── Hub tab ──────────────────────────────────────── -->
+        <section class="screen screen--tab" data-screen="hub" aria-label="Hub">
+          <header class="topbar">
+            <div class="topbar__left"></div>
+            <div class="topbar__center"><h1 class="topbar__title">Hub</h1></div>
+            <div class="topbar__right"></div>
+          </header>
+          <main class="screen-body tab-body">
+            <section class="profile-card">
+              <span class="profile-avatar">A</span>
+              <span class="profile-main">
+                <strong>Demo profile</strong>
+                <small>Local interactive prototype</small>
+              </span>
+              <span class="demo-pill">Demo</span>
+            </section>
+
+            <section class="install-card" id="installCard">
+              <img class="install-card__icon" src="assets/icons/icon-192.png" alt="" width="42" height="42" draggable="false">
+              <span class="install-card__copy">
+                <strong>Install as app</strong>
+                <small>Launch it from your desktop or home screen.</small>
+              </span>
+              <button class="install-button" type="button" id="installButton" data-action="install-app">Install</button>
+            </section>
+
+            <div class="list-card hub-menu">
+              <button class="activity-row" data-action="demo-feature" data-title="Settings">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-settings"></use></svg></span>
+                <span class="activity-main"><strong>Settings</strong><small>App preferences</small></span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="activity-row" data-action="demo-feature" data-title="Security">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"></use></svg></span>
+                <span class="activity-main"><strong>Security</strong><small>Biometrics and PIN</small></span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="activity-row" data-action="demo-feature" data-title="Documents">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-doc"></use></svg></span>
+                <span class="activity-main"><strong>Documents</strong><small>Statements and certificates</small></span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="activity-row" data-action="demo-feature" data-title="Support">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-support"></use></svg></span>
+                <span class="activity-main"><strong>Support</strong><small>We reply in chat</small></span>
+                <svg class="icon icon--chevron" viewBox="0 0 24 24"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+
+            <div class="disclaimer-card">
+              <strong>Prototype only</strong>
+              <p>This interactive mock-up is not the official T-Bank app. It doesn’t process real payments or collect any real data.</p>
+            </div>
+
+            <button class="reset-button" data-action="open-reset">Reset demo data</button>
+            <p class="hub-version">Deposit demo · v1.0</p>
+          </main>
+        </section>
+      </div>
+
+      <!-- Bottom navigation -->
+      <nav class="tabbar" aria-label="Main navigation">
+        <button class="tab-item is-active" data-tab="main" aria-current="page">
+          <span class="tab-icon-wrap">
+            <svg class="icon tab-icon tab-icon--main" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+            <span class="tab-badge">2</span>
+          </span>
+          <span class="tab-label">Main</span>
+        </button>
+        <button class="tab-item" data-tab="payments">
+          <span class="tab-icon-wrap">
+            <svg class="icon tab-icon" viewBox="0 0 24 24"><use href="#i-payments"></use></svg>
+          </span>
+          <span class="tab-label">Payments</span>
+        </button>
+        <button class="tab-item" data-tab="city">
+          <span class="tab-icon-wrap">
+            <svg class="icon tab-icon" viewBox="0 0 24 24"><use href="#i-city"></use></svg>
+          </span>
+          <span class="tab-label">City</span>
+        </button>
+        <button class="tab-item" data-tab="chat">
+          <span class="tab-icon-wrap">
+            <svg class="icon tab-icon" viewBox="0 0 24 24"><use href="#i-chat"></use></svg>
+            <span class="tab-badge">3</span>
+          </span>
+          <span class="tab-label">Chat</span>
+        </button>
+        <button class="tab-item" data-tab="hub">
+          <span class="tab-icon-wrap">
+            <svg class="icon tab-icon" viewBox="0 0 24 24"><use href="#i-hub"></use></svg>
+          </span>
+          <span class="tab-label">Hub</span>
+        </button>
+      </nav>
+
+      <!-- Bottom sheets -->
+      <div class="sheet-layer" id="sheetLayer"></div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.2 3.3L13.5 21 21 3Z" fill="currentColor"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.6 8.9a13.7 13.7 0 0 1 18.8 0M5.6 12.4a9.2 9.2 0 0 1 12.8 0M8.5 15.8a4.8 4.8 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.35" fill="currentColor"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.2 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.2v13.6M5.2 12h13.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.6 12h13.8M13 6.4l5.6 5.6-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.1" y="10.4" width="13.8" height="10.2" rx="2.6" fill="currentColor"/><path d="M8.3 10.4V8a3.7 3.7 0 0 1 7.4 0v2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m14.7 5.2 4.1 4.1M6 18l1.1-4.8L16.9 3.4a1.7 1.7 0 0 1 2.4 0l1.3 1.3a1.7 1.7 0 0 1 0 2.4L10.8 16.9 6 18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.3" y="3.3" width="7.2" height="7.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.3" width="7.2" height="7.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.3" y="13.5" width="7.2" height="7.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.3" y="5.8" width="2.2" height="2.2" rx=".5" fill="currentColor"/><rect x="8.3" y="5.8" width="2.2" height="2.2" rx=".5" fill="currentColor"/><rect x="5.8" y="8.3" width="2.2" height="2.2" rx=".5" fill="currentColor"/><rect x="13.5" y="13.5" width="3.1" height="3.1" rx=".7" fill="currentColor"/><rect x="17.8" y="13.5" width="2.8" height="2.8" rx=".6" fill="currentColor"/><rect x="13.5" y="17.9" width="3.1" height="2.8" rx=".6" fill="currentColor"/><rect x="17.8" y="17.8" width="2.8" height="2.9" rx=".6" fill="currentColor"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.3a4.6 4.6 0 0 0 6.8.3l2.6-2.6a4.6 4.6 0 0 0-6.5-6.5l-1.6 1.6M14 10.7a4.6 4.6 0 0 0-6.8-.3l-2.6 2.6a4.6 4.6 0 0 0 6.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.2M8 7.2l4-4 4 4M5.5 11.5v6.8a2.4 2.4 0 0 0 2.4 2.4h8.2a2.4 2.4 0 0 0 2.4-2.4v-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.6" y="12.6" width="4.4" height="8" rx="1.6" fill="currentColor"/><rect x="9.8" y="8.8" width="4.4" height="11.8" rx="1.6" fill="currentColor"/><rect x="16" y="4.6" width="4.4" height="16" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.6 12 4l9 5.6M5.1 11h13.8M7 11v6.3M12 11v6.3M17 11v6.3M4.4 19.6h15.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 15.6 15.6 8.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="9.1" cy="9.1" r="1.35" fill="currentColor"/><circle cx="14.9" cy="14.9" r="1.35" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.1 20.1 5.2v6.2c0 4.9-3.2 8.5-8.1 10.6-4.9-2.1-8.1-5.7-8.1-10.6V5.2L12 2.1Z" fill="currentColor"/><path d="M8.2 7.9h7.6v2.3h-2.6v5.3h-2.4v-5.3H8.2V7.9Z" fill="#FFFFFF"/></symbol>
+    <symbol id="i-payments" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm0 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="m9.7 3.1-6.3 8.9 6.3 8.9M14.3 3.1l6.3 8.9-6.3 8.9" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M1.6 6.9A3.8 3.8 0 0 1 5.4 3.1h13.2a3.8 3.8 0 0 1 3.8 3.8v6.4a3.8 3.8 0 0 1-3.8 3.8h-7L5.9 20.7a.7.7 0 0 1-1.1-.55v-2.9A3.8 3.8 0 0 1 1.6 13.3V6.9Z" fill="currentColor"/><path d="M6.8 7.5h10.4M6.8 10.7h6.6" fill="none" stroke="#15171b" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-hub" viewBox="0 0 24 24"><rect x="3" y="3" width="7.6" height="7.6" rx="2.2" fill="currentColor"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="2.2" fill="currentColor"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="2.2" fill="currentColor"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9.2 5h9.2A2.6 2.6 0 0 1 21 7.6v8.8a2.6 2.6 0 0 1-2.6 2.6H9.2L3 12l6.2-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 9.2 4.6 5.6M16.1 9.2l-4.6 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.4 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.7" y="5" width="16.6" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 3v4M16 3v4M3.8 10h16.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4.5 20.2c.6-4 3.5-6.2 7.5-6.2s6.9 2.2 7.5 6.2" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 8V6a2.4 2.4 0 0 0-2.4-2.4H6A2.4 2.4 0 0 0 3.6 6v7.6A2.4 2.4 0 0 0 6 16h2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.3 3.8 6.4 5.7c-1.1 1.1-1 3 .3 4.9a33 33 0 0 0 6.7 6.7c1.9 1.3 3.8 1.4 4.9.3l1.9-1.9a1.7 1.7 0 0 0 .2-2.2l-2.2-3a1.6 1.6 0 0 0-2.1-.4l-1.7 1a11 11 0 0 1-5.6-5.6l1-1.7a1.6 1.6 0 0 0-.4-2.1l-3-2.2a1.7 1.7 0 0 0-2.1.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.2" width="18" height="13.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.4 9.5h17.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 15.4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4.2 7.5A2.5 2.5 0 0 1 6.7 5h10.6a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17.3 19H6.7a2.5 2.5 0 0 1-2.5-2.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.2 10.4h5.1v3.2h-5.1a1.6 1.6 0 0 1 0-3.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h10M18 17h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="7" r="2.2" fill="currentColor"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="16" cy="17" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l4.4 4.4v11.6A2 2 0 0 1 15.4 21H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M13 3.6v4.5h4.5M7.4 12.4h6M7.4 16h4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v5.2a3.5 3.5 0 0 1-3.5 3.5H11l-4.2 3.4a.6.6 0 0 1-1-.46V14.5A3.5 3.5 0 0 1 5 11.7V6.5Z" fill="currentColor"/><circle cx="8.7" cy="9.2" r="1.15" fill="#15171b"/><circle cx="12" cy="9.2" r="1.15" fill="#15171b"/><circle cx="15.3" cy="9.2" r="1.15" fill="#15171b"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.2 7H17v8.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5M4.1 5.3v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>

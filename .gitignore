@@ -1,0 +1,13 @@
+# Local verification tooling
+_verify/
+node_modules/
+*.log
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local secrets / environment
+.env
+.env.*
